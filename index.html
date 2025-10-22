@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Pokémon Damage Calculator</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 2em; }
+        .container { display: flex; gap: 2em; }
+        .pokemon-stats, .move-stats { border: 1px solid #ccc; padding: 1em; border-radius: 5px; }
+        h3 { margin-top: 0; }
+        label { display: block; margin-bottom: 0.5em; }
+        input { width: 80px; margin-bottom: 1em; }
+        #result { margin-top: 1em; font-weight: bold; font-size: 1.2em; }
+        .type-icon { height: 30px; }
+        #atk-dex-id { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Pokémon Damage Calculator</h1>
+
+        <div class="container">
+            <div class="pokemon-stats">
+                <h3>Attacker</h3>
+                <div class="pokemon-selector">
+                    <label for="atk-pokemon-input">Choose Attacker:</label>
+                    <input list="pokemon-list" id="atk-pokemon-input" name="pokemon" />
+                </div>
+                <div style="text-align: center;">
+                    <img id="atk-sprite" src="" alt="Attacker Sprite" style="width:96px; height:96px;">
+                    <div id="atk-dex-id"></div>
+                    <div>
+                        <img id="atk-type1" class="type-icon" src="" alt="Attacker Type 1">
+                        <img id="atk-type2" class="type-icon" src="" alt="Attacker Type 2">
+                    </div>
+                </div>
+                <div>Ability: <span id="atk-ability"></span></div>
+                <h4>Base Stats</h4>
+                <div>HP: <span id="atk-hp"></span></div>
+                <div>Attack: <span id="atk-attack"></span></div>
+                <div>Defense: <span id="atk-defense"></span></div>
+                <div>Sp. Atk: <span id="atk-sp-attack"></span></div>
+                <div>Sp. Def: <span id="atk-sp-defense"></span></div>
+                <div>Speed: <span id="atk-speed"></span></div>
+                <div>Total: <span id="atk-total"></span></div>
+
+                <h4>EVs / IVs (Input)</h4>
+                <table>
+                    <tr><th>Stat</th><th>EVs</th><th>IVs</th></tr>
+                    <tr><td>HP</td><td><input id="atk-ev-hp" type="number" value="0" min="0" max="252"></td><td><input id="atk-iv-hp" type="number" value="31" min="0" max="31"></td></tr>
+                    <tr><td>Atk</td><td><input id="atk-ev-atk" type="number" value="0" min="0" max="252"></td><td><input id="atk-iv-atk" type="number" value="31" min="0" max="31"></td></tr>
+                    <tr><td>Def</td><td><input id="atk-ev-def" type="number" value="0" min="0" max="252"></td><td><input id="atk-iv-def" type="number" value="31" min="0" max="31"></td></tr>
+                    <tr><td>SpA</td><td><input id="atk-ev-spa" type="number" value="0" min="0" max="252"></td><td><input id="atk-iv-spa" type="number" value="31" min="0" max="31"></td></tr>
+                    <tr><td>SpD</td><td><input id="atk-ev-spd" type="number" value="0" min="0" max="252"></td><td><input id="atk-iv-spd" type="number" value="31" min="0" max="31"></td></tr>
+                    <tr><td>Spe</td><td><input id="atk-ev-spe" type="number" value="0" min="0" max="252"></td><td><input id="atk-iv-spe" type="number" value="31" min="0" max="31"></td></tr>
+                    <tr><td><strong>Total</strong></td><td><strong id="atk-ev-total">0</strong> / 510</td><td></td></tr>
+                </table>
+                <label>Level: <input id="atk-level" type="number" value="50"></label>
+            </div>
+
+            <div class="pokemon-stats">
+                <h3>Defender</h3>
+                <div class="pokemon-selector">
+                    <label for="def-pokemon-input">Choose Defender:</label>
+                    <input list="pokemon-list" id="def-pokemon-input" name="pokemon" />
+                </div>
+                <div style="text-align: center;">
+                    <img id="def-sprite" src="" alt="Defender Sprite" style="width:96px; height:96px;">
+                    <div id="def-dex-id"></div>
+                    <div>
+                        <img id="def-type1" class="type-icon" src="" alt="Defender Type 1">
+                        <img id="def-type2" class="type-icon" src="" alt="Defender Type 2">
+                    </div>
+                </div>
+                <div>Ability: <span id="def-ability"></span></div>
+                <h4>Base Stats</h4>
+                <div>HP: <span id="def-hp"></span></div>
+                <div>Attack: <span id="def-attack"></span></div>
+                <div>Defense: <span id="def-defense"></span></div>
+                <div>Sp. Atk: <span id="def-sp-attack"></span></div>
+                <div>Sp. Def: <span id="def-sp-defense"></span></div>
+                <div>Speed: <span id="def-speed"></span></div>
+                <div>Total: <span id="def-total"></span></div>
+
+                <h4>EVs / IVs (Input)</h4>
+                <table>
+                    <tr><th>Stat</th><th>EVs</th><th>IVs</th></tr>
+                    <tr><td>HP</td><td><input id="def-ev-hp" type="number" value="0" min="0" max="252"></td><td><input id="def-iv-hp" type="number" value="31" min="0" max="31"></td></tr>
+                    <tr><td>Atk</td><td><input id="def-ev-atk" type="number" value="0" min="0" max="252"></td><td><input id="def-iv-atk" type="number" value="31" min="0" max="31"></td></tr>
+                    <tr><td>Def</td><td><input id="def-ev-def" type="number" value="0" min="0" max="252"></td><td><input id="def-iv-def" type="number" value="31" min="0" max="31"></td></tr>
+                    <tr><td>SpA</td><td><input id="def-ev-spa" type="number" value="0" min="0" max="252"></td><td><input id="def-iv-spa" type="number" value="31" min="0" max="31"></td></tr>
+                    <tr><td>SpD</td><td><input id="def-ev-spd" type="number" value="0" min="0" max="252"></td><td><input id="def-iv-spd" type="number" value="31" min="0" max="31"></td></tr>
+                    <tr><td>Spe</td><td><input id="def-ev-spe" type="number" value="0" min="0" max="252"></td><td><input id="def-iv-spe" type="number" value="31" min="0" max="31"></td></tr>
+                    <tr><td><strong>Total</strong></td><td><strong id="def-ev-total">0</strong> / 510</td><td></td></tr>
+                </table>
+                <label>Level: <input id="def-level" type="number" value="50"></label>
+            </div>
+
+            <div class="move-stats">
+                <h3>Move</h3>
+                <label>Power: <input id="move-power" type="number" value="90"></label>
+            </div>
+        </div>
+        <button id="calculate-btn">Calculate</button>
+        <div>
+            <label><input type="checkbox" id="crit-checkbox"> Critical Hit?</label>
+        </div>
+        <div id="result"></div>
+    </div>
+    <datalist id="pokemon-list">
+        <!-- Options will be populated by JavaScript -->
+    </datalist>
+    <script type="module" src="./index.js"></script>
+</body>
+</html>
